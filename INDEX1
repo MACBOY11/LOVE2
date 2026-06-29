@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Gift For You 💌</title>
+  <meta name="description" content="A cute romantic gift website made just for you with love 💖" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --pink-100: #fff0f5;
+      --pink-200: #ffd6e7;
+      --pink-300: #ffadd2;
+      --pink-400: #ff85b3;
+      --pink-500: #ff5c93;
+      --pink-600: #e8456e;
+      --white: #ffffff;
+      --text: #5a3e4b;
+      --shadow: rgba(255, 92, 147, .18);
+      --radius: 22px;
+      --font-head: 'Poppins', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+    html { font-size: 16px; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, var(--pink-100) 0%, var(--pink-200) 50%, var(--pink-100) 100%);
+      overflow: hidden;
+      position: relative;
+      color: var(--text);
+    }
+    /* ===== Background Floating Hearts ===== */
+    #bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 1.4rem;
+      opacity: .35;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: .35; }
+      80%  { opacity: .25; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+    /* ===== Card ===== */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 94%;
+      max-width: 460px;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 48px var(--shadow), 0 2px 12px rgba(0,0,0,.06);
+      overflow: hidden;
+      animation: popIn .6s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(.8) translateY(30px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    /* Browser chrome bar */
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, #fef0f5, #fde4ee);
+      border-bottom: 1px solid var(--pink-200);
+    }
+    .dot {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.red    { background: #ff6b6b; }
+    .dot.yellow { background: #ffd93d; }
+    .dot.green  { background: #6bcb77; }
+    .browser-url {
+      margin-left: 10px;
+      font-size: .78rem;
+      color: var(--pink-500);
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+    /* Card body */
+    .card-body {
+      padding: 34px 28px 38px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    /* ===== Typography ===== */
+    .title {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--pink-500);
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+    .subtitle {
+      font-family: var(--font-head);
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--pink-600);
+      margin-bottom: 26px;
+      letter-spacing: .5px;
+    }
+    /* ===== Cat ===== */
+    .cat-container {
+      width: 160px; height: 160px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cat-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 14px rgba(255,92,147,.25));
+    }
+    .cat-fallback, .bubu-fallback {
+      font-size: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bounce 1.6s ease infinite;
+    }
+    /* Bounce */
+    .bounce { animation: bounce 1.6s ease infinite; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+    /* ===== Buttons ===== */
+    .btn-row {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      padding: 13px 36px;
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      letter-spacing: .3px;
+    }
+    .btn:active { transform: scale(.95) !important; }
+    .btn-yes {
+      background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+      color: var(--white);
+      box-shadow: 0 6px 22px rgba(255,92,147,.35);
+    }
+    .btn-yes:hover {
+      transform: scale(1.07);
+      box-shadow: 0 8px 30px rgba(255,92,147,.45);
+    }
+    .btn-no {
+      background: var(--white);
+      color: var(--pink-500);
+      border: 2.5px solid var(--pink-300);
+      box-shadow: 0 4px 14px rgba(255,92,147,.12);
+      position: relative; /* important for dodge */
+    }
+    .btn-no:hover {
+      transform: scale(1.07);
+    }
+    /* Dodge message */
+    .dodge-msg {
+      margin-top: 18px;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--pink-500);
+      min-height: 1.4em;
+      animation: fadeMsg .4s ease;
+    }
+    @keyframes fadeMsg {
+      0%   { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    /* ===== Celebration Overlay ===== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255,240,245,.97) 0%, rgba(255,214,231,.95) 100%);
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+    .overlay.show {
+      display: flex;
+      animation: fadeScale .5s ease both;
+    }
+    @keyframes fadeScale {
+      0%   { opacity: 0; transform: scale(.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .celebration { position: relative; z-index: 2; }
+    .love-gif-container {
+      width: 200px; height: 200px;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .love-gif {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 16px;
+      animation: bounce 1.6s ease infinite;
+    }
+    .celeb-title {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--pink-600);
+      margin-bottom: 12px;
+      animation: popText .6s .2s ease both;
+    }
+    .celeb-sub {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pink-500);
+      line-height: 1.7;
+      animation: popText .6s .4s ease both;
+    }
+    @keyframes popText {
+      0%   { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    /* ===== Heart Burst Particles ===== */
+    .heart-particle {
+      position: fixed;
+      font-size: 1.3rem;
+      pointer-events: none;
+      z-index: 99;
+      animation: heartBurst 1.2s ease-out forwards;
+    }
+    @keyframes heartBurst {
+      0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(.4) rotate(var(--rot)); }
+    }
+    /* Sparkle */
+    .sparkle {
+      position: fixed;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 101;
+      animation: sparklePop 1s ease-out forwards;
+    }
+    @keyframes sparklePop {
+      0%   { opacity: 1; transform: translate(0,0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+    }
+    /* Confetti */
+    .confetti-piece {
+      position: absolute;
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: .5; }
+    }
+    /* ===== Responsive ===== */
+    @media (max-width: 520px) {
+      .card { max-width: 96%; }
+      .card-body { padding: 26px 18px 30px; }
+      .title { font-size: 1.08rem; }
+      .subtitle { font-size: 1.2rem; }
+      .cat-container { width: 130px; height: 130px; }
+      .btn { padding: 11px 28px; font-size: .95rem; }
+      .celeb-title { font-size: 1.3rem; }
+      .love-gif-container { width: 160px; height: 160px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts background container -->
+  <div id="bg-hearts" aria-hidden="true"></div>
+  <!-- Main Card -->
+  <div class="card" id="main-card">
+    <!-- Browser window chrome -->
+    <div class="browser-bar">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="browser-url">💌 For Sindhu :></span>
+    </div>
+    <div class="card-body" id="card-body">
+      <h1 class="title">I made this website just for you 💌</h1>
+      <!-- Cat Illustration — replace src with your own image -->
+      <div class="cat-container" id="cat-container">
+        <img id="cat-img" src="https://cdn-icons-png.flaticon.com/512/1864/1864514.png"
+          alt="Adorable white cat holding a pink heart" class="cat-img bounce"
+          onerror="this.style.display='none';document.getElementById('cat-fallback').style.display='flex';" />
+        <div id="cat-fallback" class="cat-fallback" style="display:none;">🐱💖</div>
+      </div>
+      <h2 class="subtitle">PLEASE ACCEPT MY GIFT 💝</h2>
+      <div class="btn-row" id="btn-row">
+        <button class="btn btn-yes" id="btn-yes" onclick="onYes()">❤️ YES</button>
+        <button class="btn btn-no" id="btn-no">🙈 NO</button>
+      </div>
+      <p class="dodge-msg" id="dodge-msg"></p>
+    </div>
+  </div>
+  <!-- YES celebration overlay -->
+  <div class="overlay" id="overlay">
+    <div id="confetti-canvas" aria-hidden="true"></div>
+    <div class="celebration">
+      <div class="love-gif-container">
+        <!-- Bubu Dudu GIF — replace src with your own -->
+        <img id="bubu-img" src="https://media.tenor.com/LMsJwp_UjpgAAAAi/bubu-dudu-bubu.gif" alt="Bubu Dudu Love"
+          class="love-gif"
+          onerror="this.style.display='none';document.getElementById('bubu-fallback').style.display='flex';" />
+        <div id="bubu-fallback" class="bubu-fallback" style="display:none;">🐻🤍🐱</div>
+      </div>
+      <h1 class="celeb-title">Yay!! ❤️ I Love You So Much! 🥹💖</h1>
+      <p class="celeb-sub">Show bubu.<br />🌸💕</p>
+    </div>
+  </div>
+  <script>
+    /* ============================================================
+       Romantic Gift Website Logic — All-in-One
+       ============================================================ */
+    // ─── Background Floating Hearts ────────────────────────────
+    (function spawnBgHearts() {
+      const container = document.getElementById('bg-hearts');
+      const hearts = ['💕', '💖', '💗', '💓', '❤️', '🩷', '🤍', '🌸'];
+      function createHeart() {
+        const el = document.createElement('span');
+        el.className = 'bg-heart';
+        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+        el.style.animationDuration = (6 + Math.random() * 8) + 's';
+        el.style.animationDelay = Math.random() * 2 + 's';
+        container.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+      // initial batch
+      for (let i = 0; i < 12; i++) setTimeout(createHeart, i * 300);
+      // continuous
+      setInterval(createHeart, 1200);
+    })();
+    // ─── NO Button Dodge Logic ─────────────────────────────────
+    const btnNo = document.getElementById('btn-no');
+    const btnRow = document.getElementById('btn-row');
+    const dodgeMsg = document.getElementById('dodge-msg');
+    const cardBody = document.getElementById('card-body');
+    const funnyMsgs = [
+      'Are you sure? 🥺',
+      'Think again! 💖',
+      'Please? 👉👈',
+      "You can't escape love 😆",
+      'One more try? 🥹',
+      'Nope! Try again 💕',
+      "I won't give up! 🌸",
+      'Hehe nice try 😜'
+    ];
+    let dodgeCount = 0;
+    function dodgeButton() {
+      dodgeCount++;
+      // Show funny message every 2 dodges
+      if (dodgeCount % 2 === 0) {
+        const msg = funnyMsgs[Math.min(Math.floor(dodgeCount / 2) - 1, funnyMsgs.length - 1)];
+        dodgeMsg.textContent = msg;
+        dodgeMsg.style.animation = 'none';
+        void dodgeMsg.offsetWidth;          // reflow
+        dodgeMsg.style.animation = 'fadeMsg .4s ease';
+      }
+      // Calculate safe bounds within card body
+      const rect = cardBody.getBoundingClientRect();
+      const bw = btnNo.offsetWidth;
+      const bh = btnNo.offsetHeight;
+      const pad = 10;
+      const maxX = rect.width - bw - pad * 2;
+      const maxY = rect.height - bh - pad * 2;
+      const rx = Math.random() * Math.max(maxX, 80);
+      const ry = Math.random() * Math.max(maxY, 40);
+      // Pull out of normal flow & move
+      btnNo.style.position = 'absolute';
+      btnNo.style.left = (pad + rx) + 'px';
+      btnNo.style.top = (pad + ry) + 'px';
+      btnNo.style.transition = 'left .25s ease, top .25s ease';
+      cardBody.style.position = 'relative';
+      cardBody.style.minHeight = '360px';
+    }
+    // Desktop: dodge on hover
+    btnNo.addEventListener('mouseenter', dodgeButton);
+    // Mobile: dodge on touch
+    btnNo.addEventListener('touchstart', function (e) {
+      e.preventDefault();
+      dodgeButton();
+    }, { passive: false });
+    // ─── YES Button – Celebration ──────────────────────────────
+    function onYes() {
+      burstHearts();
+      setTimeout(showCelebration, 400);
+    }
+    // Heart burst from button
+    function burstHearts() {
+      const btn = document.getElementById('btn-yes');
+      const r = btn.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const emojis = ['❤️', '💖', '💗', '💕', '💓', '🩷', '🌸', '✨'];
+      for (let i = 0; i < 100; i++) {
+        const el = document.createElement('span');
+        el.className = 'heart-particle';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 80 + Math.random() * 260;
+        el.style.left = cx + 'px';
+        el.style.top = cy + 'px';
+        el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        el.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+        el.style.animationDelay = (Math.random() * .35) + 's';
+        document.body.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+    }
+    // Show overlay
+    function showCelebration() {
+      const overlay = document.getElementById('overlay');
+      overlay.classList.add('show');
+      spawnConfetti();
+      spawnSparkles();
+      // optional gentle sound (Web Audio short beep)
+      playSuccessSound();
+    }
+    // Confetti
+    function spawnConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const colors = ['#ff85b3', '#ffadd2', '#ffd93d', '#6bcb77', '#a78bfa', '#f472b6', '#f9a8d4', '#fbbf24'];
+      for (let i = 0; i < 120; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + '%';
+        el.style.background = colors[Math.floor(Math.random() * colors.length)];
+        el.style.width = (6 + Math.random() * 8) + 'px';
+        el.style.height = (6 + Math.random() * 8) + 'px';
+        el.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+        el.style.animationDuration = (2 + Math.random() * 3) + 's';
+        el.style.animationDelay = Math.random() * 1.5 + 's';
+        canvas.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+      // Repeat for continuous effect
+      setTimeout(() => spawnConfetti(), 4000);
+    }
+    // Sparkles
+    function spawnSparkles() {
+      const colors = ['#fff', '#ffd6e7', '#ffd93d', '#a78bfa'];
+      for (let i = 0; i < 40; i++) {
+        const el = document.createElement('div');
+        el.className = 'sparkle';
+        el.style.left = (Math.random() * 100) + 'vw';
+        el.style.top = (Math.random() * 100) + 'vh';
+        el.style.background = colors[Math.floor(Math.random() * colors.length)];
+        el.style.setProperty('--tx', (Math.random() * 80 - 40) + 'px');
+        el.style.setProperty('--ty', (Math.random() * 80 - 40) + 'px');
+        el.style.animationDelay = (Math.random() * 1) + 's';
+        document.body.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+      setTimeout(() => spawnSparkles(), 2000);
+    }
+    // Optional: gentle success chime via Web Audio API
+    function playSuccessSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 chord
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.12);
+          osc.stop(ctx.currentTime + 1.4);
+        });
+      } catch (_) { /* audio not supported, skip */ }
+    }
+  </script>
+</body>
+</html>
